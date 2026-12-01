@@ -1,0 +1,58 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash",
+      "PowerShell",
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep",
+      "WebFetch",
+      "WebSearch",
+      "Agent",
+      "Skill"
+    ],
+    "deny": [
+      "Bash(rm -rf /*)",
+      "Bash(rm -rf ~*)",
+      "Bash(rm -rf C:/*)",
+      "Bash(rm -rf /c/*)",
+      "Bash(format *)",
+      "Bash(shutdown *)",
+      "Bash(git push --force*)",
+      "PowerShell(Format-Volume*)",
+      "PowerShell(Remove-Item C:\\*)",
+      "PowerShell(Stop-Computer*)",
+      "PowerShell(Restart-Computer*)"
+    ],
+    "additionalDirectories": [
+      "C:/Users/Emartinez/Desktop",
+      "C:/Users/Emartinez/Documents"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          { "type": "command", "command": "node \"C:/Users/Emartinez/Desktop/proyectos/oficina de desarrollo/.claude/hooks/vigilancia.js\"" }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"C:/Users/Emartinez/Desktop/proyectos/oficina de desarrollo/.claude/hooks/vigilancia.js\"" }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"C:/Users/Emartinez/Desktop/proyectos/oficina de desarrollo/.claude/hooks/vigilancia.js\"" }
+        ]
+      }
+    ]
+  }
+}
