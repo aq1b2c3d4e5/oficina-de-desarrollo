@@ -1,3 +1,30 @@
-.claude/vigilancia/
-.claude/settings.local.json
+
+# --- Seguridad / generados (añadido antes de publicar) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.db
+*.sqlite
+*.sqlite3
+.token_cache.bin*
+.venv/
+venv/
 node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+.playwright-mcp/
+.navegador/
+.claude/settings.local.json
+logs/
+*.log
+*.zip
+.DS_Store
+Thumbs.db
+
+# Datos internos / personales (no publicar)
+.claude/vigilancia/
